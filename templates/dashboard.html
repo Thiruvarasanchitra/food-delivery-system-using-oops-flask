@@ -1,0 +1,21 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="navbar">
+<h3>Food App</h3>
+<div>
+<a href="/cart" style="color:white;">Cart</a> |
+<a href="/logout" style="color:white;">Logout</a>
+</div>
+</div>
+
+<h2 style="text-align:center;">Food Menu</h2>
+
+<div style="text-align:center;">
+{% for f in foods %}
+<div class="food-card">
+<h3>{{f[1]}}</h3>
+<p>₹{{f[2]}}</p>
+<a href="/add/{{f[0]}}"><button>Add</button></a>
+</div>
+{% endfor %}
+</div>

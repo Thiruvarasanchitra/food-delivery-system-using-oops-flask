@@ -1,0 +1,16 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="navbar">
+<h3>Cart</h3>
+<a href="/dashboard" style="color:white;">Back</a>
+</div>
+
+<div style="text-align:center;">
+{% for item in items %}
+<p>{{item.name}} x {{item.quantity}} - ₹{{item.price}} each - Subtotal: ₹{{item.price * item.quantity}}</p>
+{% endfor %}
+
+<h3>Total: ₹{{total}}</h3>
+
+<a href="/order"><button>Place Order</button></a>
+</div>
